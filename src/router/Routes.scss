@@ -1,0 +1,101 @@
+// Routes Component Styles
+.public-route {
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    gap: 16px;
+
+    .loading-spinner {
+      font-size: 32px;
+      color: #1890ff;
+    }
+
+    .loading-text {
+      font-size: 16px;
+      color: rgba(0, 0, 0, 0.65);
+    }
+  }
+}
+
+.private-route {
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    gap: 16px;
+
+    .loading-spinner {
+      font-size: 32px;
+      color: #1890ff;
+    }
+
+    .loading-text {
+      font-size: 16px;
+      color: rgba(0, 0, 0, 0.65);
+    }
+  }
+}
+
+.public-layout {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #00f2fe 0%, #2e8ceb 100%);
+    opacity: 0.9;
+    z-index: 1;
+  }
+
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+// Dark theme support
+[data-theme='dark'] {
+  .public-route,
+  .private-route {
+    .loading-container {
+      .loading-text {
+        color: rgba(255, 255, 255, 0.65);
+      }
+    }
+  }
+
+  .public-layout {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+
+    &::before {
+      background: linear-gradient(135deg, #16213e 0%, #0f0f23 100%);
+    }
+  }
+}
+
+// Loading animations
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading-spinner {
+  animation: pulse 1.5s ease-in-out infinite;
+}

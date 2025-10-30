@@ -1,0 +1,58 @@
+.tracing-log-container {
+  background: #181818;
+  color: #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  font-family: 'Fira Mono', 'Consolas', monospace;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  margin: 20px 0;
+  max-width: 400px;
+}
+
+.tracing-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.tracing-log-title {
+  color: #90caf9 !important;
+  margin: 0 !important;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.copy-btn {
+  background-color: #263238;
+  color: #fff;
+  border: none;
+
+  &:hover {
+    background-color: #37474f !important;
+    color: #fff !important;
+  }
+}
+
+.clear-btn {
+  background-color: #b71c1c;
+  color: #fff;
+  border: none;
+
+  &:hover {
+    background-color: #d32f2f !important;
+    color: #fff !important;
+  }
+}
+
+.tracing-log-content {
+  background: #23272e;
+  color: #e0e0e0;
+  border-radius: 4px;
+  padding: 14px;
+  font-size: 0.98em;
+  overflow-x: auto;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  height: 400px;
+}

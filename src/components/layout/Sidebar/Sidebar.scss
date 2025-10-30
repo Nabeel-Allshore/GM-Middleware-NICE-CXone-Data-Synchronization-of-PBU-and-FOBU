@@ -1,0 +1,174 @@
+// Sidebar Component Styles
+.sidebar {
+  position: fixed;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  z-index: 100 !important;
+  transition: all 0.3s ease;
+  overflow: auto;
+
+  // Light theme
+  &.light {
+    background: #fff;
+    box-shadow: 2px 0 8px 0 rgba(29, 35, 41, 0.05);
+  }
+
+  // Dark theme
+  &.dark {
+    background: #1f1f1f;
+    box-shadow: 2px 0 8px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .sidebar-logo {
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 16px;
+    text-align: center;
+
+    &.dark {
+      border-bottom-color: #333;
+    }
+
+    img {
+      display: block;
+      height: auto;
+      transition: all 0.3s ease;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+
+      &:hover {
+        transform: scale(1.05);
+      }
+
+      // Expanded state
+      &.expanded {
+        width: 120px;
+        margin: 16px auto 8px auto;
+      }
+
+      // Collapsed state
+      &.collapsed {
+        width: 32px;
+        margin: 16px auto;
+      }
+    }
+
+    .sidebar-text {
+      display: block;
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 16px;
+      padding: 0 16px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+
+      // Light theme
+      &.light {
+        color: #666;
+      }
+
+      // Dark theme  
+      &.dark {
+        color: #fff;
+      }
+    }
+  }
+
+  .sidebar-menu {
+    border-right: 0;
+    background: transparent;
+
+    .ant-menu-item {
+      margin: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #f0f9ff;
+        color: #1890ff;
+      }
+
+      &.ant-menu-item-selected {
+        background: linear-gradient(135deg, #1890ff 0%, #36cfc9 100%);
+        color: #fff;
+
+        .ant-menu-item-icon {
+          color: #fff;
+        }
+      }
+    }
+
+    &.ant-menu-inline-collapsed {
+      .ant-menu-submenu {
+        .ant-menu-submenu-title {
+          margin: 4px 8px; 
+        }
+      }
+    }
+
+    .ant-menu-submenu {
+      margin: 4px 8px;
+      border-radius: 6px;
+
+      .ant-menu-submenu-title {
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        margin: 0;
+
+        &:hover {
+          background-color: #f0f9ff;
+          color: #1890ff;
+        }
+      }
+
+      .ant-menu-sub {
+        background: #fafafa;
+
+        .ant-menu-item {
+          margin: 2px 4px;
+
+          &:hover {
+            background-color: #e6f7ff;
+          }
+
+          &.ant-menu-item-selected {
+            background: #1890ff;
+            color: #fff;
+          }
+        }
+      }
+    }
+
+    // Dark theme menu overrides
+    &.ant-menu-dark {
+      .ant-menu-item {
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.1);
+          color: #1890ff;
+        }
+      }
+
+      .ant-menu-submenu-title {
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.1);
+          color: #1890ff;
+        }
+      }
+
+      .ant-menu-sub {
+        background: rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+}
+
+// Responsive sidebar
+@media (max-width: 768px) {
+  .sidebar {
+    &.collapsed {
+      width: 0 !important;
+      min-width: 0 !important;
+      max-width: 0 !important;
+      overflow: hidden !important;
+    }
+  }
+}

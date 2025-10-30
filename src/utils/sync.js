@@ -1,0 +1,21 @@
+export const steps = [
+  { key: "all-steps", label: "All Steps", id: 5, hidden: true },
+  { key: "unavailable-codes", label: "Step 1: Unavailable Codes", id: 10 },
+  { key: "group", label: "Step 2: Groups", id: 20 },
+  { key: "teams", label: "Step 3: Teams", id: 30 },
+  { key: "campaigns", label: "Step 4: Campaigns", id: 40 },
+  { key: "dispositions", label: "Step 5: Dispositions", id: 50 },
+  { key: "users", label: "Step 6: Agents", id: 60 },
+  { key: "routing-attributes", label: "Step 7: Routing Attributes", id: 70 },
+  { key: "scripts", label: "Step 8: Scripts", id: 80 },
+  { key: "skills", label: "Step 9: Skills", id: 90 },
+  {
+    key: "skills-agent-assignments",
+    label: "Step 10: Skills Agent Assignments",
+    id: 100,
+  },
+  { key: "hours-of-operation", label: "Step 11: Hours Of Operation", id: 110 },
+  { key: "workflow-data", label: "Step 12: Workflow Data", id: 120 },
+  { key: "address-books", label: "Step 13: Address Books", id: 130 },
+  // { key: "points-of-contact", label: "Step 14: Points Of Contact", id: 140 },
+];

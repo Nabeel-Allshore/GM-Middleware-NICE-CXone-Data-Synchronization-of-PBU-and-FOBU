@@ -1,0 +1,193 @@
+// DashboardOverview Component Styles
+.dashboard-overview {
+  width: 100%;
+
+  .dashboard-container {
+    width: 100%;
+    padding: 0;
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+
+      .dashboard-title {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+        color: #1f1f1f;
+      }
+    }
+
+    .stats-grid {
+      margin-bottom: 32px;
+
+      .stat-card {
+        .ant-card-body {
+          padding: 20px;
+        }
+
+        .stat-icon {
+          &.users { color: #1890ff; }
+          &.projects { color: #52c41a; }
+          &.pending { color: #faad14; }
+          &.completed { color: #52c41a; }
+        }
+      }
+    }
+
+    .content-grid {
+      .activity-card,
+      .notifications-card,
+      .status-card {
+        height: 400px;
+
+        .ant-card-body {
+          height: 100%;
+          padding: 20px;
+        }
+
+        .card-content {
+          width: 100%;
+
+          .activity-item {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #f0f0f0;
+            margin-bottom: 12px;
+            background: #fafafa;
+            transition: all 0.3s ease;
+
+            &:hover {
+              border-color: #1890ff;
+              background: #f0f9ff;
+            }
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+          }
+
+          .notification-item {
+            text-align: center;
+            padding: 20px;
+
+            .notification-icon {
+              font-size: 24px;
+              color: #52c41a;
+              margin-bottom: 12px;
+              display: block;
+            }
+
+            .notification-title {
+              font-weight: 600;
+              margin-bottom: 8px;
+            }
+
+            .notification-description {
+              color: rgba(0, 0, 0, 0.65);
+            }
+          }
+
+          .status-item {
+            text-align: center;
+            padding: 20px;
+
+            .status-icon {
+              font-size: 24px;
+              color: #52c41a;
+              margin-bottom: 12px;
+              display: block;
+            }
+
+            .status-title {
+              font-weight: 600;
+              margin-bottom: 8px;
+            }
+
+            .status-description {
+              color: rgba(0, 0, 0, 0.65);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark theme support
+[data-theme='dark'] {
+  .dashboard-overview {
+    .dashboard-container {
+      .dashboard-header {
+        .dashboard-title {
+          color: #fff;
+        }
+      }
+
+      .content-grid {
+        .activity-card,
+        .notifications-card,
+        .status-card {
+          .card-content {
+            .activity-item {
+              background: #262626;
+              border-color: #434343;
+
+              &:hover {
+                background: #1f1f1f;
+                border-color: #40a9ff;
+              }
+            }
+
+            .notification-item,
+            .status-item {
+              .notification-description,
+              .status-description {
+                color: rgba(255, 255, 255, 0.65);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 1200px) {
+  .dashboard-overview {
+    .content-grid {
+      .activity-card,
+      .notifications-card,
+      .status-card {
+        height: auto;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-overview {
+    .dashboard-container {
+      .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+
+        .dashboard-title {
+          font-size: 20px;
+        }
+      }
+
+      .content-grid {
+        .activity-card,
+        .notifications-card,
+        .status-card {
+          margin-bottom: 16px;
+        }
+      }
+    }
+  }
+}

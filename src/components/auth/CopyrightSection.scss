@@ -1,0 +1,67 @@
+// CopyrightSection Component Styles
+.copyright-section {
+  text-align: center;
+  opacity: 0;
+  animation: fadeInSlideUp 0.6s ease-out forwards;
+
+  &.form-item-animated {
+    animation-delay: var(--animation-delay, 0.6s);
+  }
+
+  .nice-logo {
+    height: 24px;
+    width: auto;
+    margin-bottom: 8px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .copyright-text {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.45);
+    margin: 0;
+
+    .copyright-link {
+      color: rgba(0, 0, 0, 0.45);
+      text-decoration: none;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #1890ff;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Dark theme support
+[data-theme='dark'] {
+  .copyright-section {
+    .copyright-text {
+      color: rgba(255, 255, 255, 0.45);
+
+      .copyright-link {
+        color: rgba(255, 255, 255, 0.45);
+
+        &:hover {
+          color: #40a9ff;
+        }
+      }
+    }
+  }
+}
+
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

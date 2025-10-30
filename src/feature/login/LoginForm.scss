@@ -1,0 +1,126 @@
+// LoginForm Component Styles
+.login-form {
+  width: 100%;
+
+  .gm-card {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .animated-form {
+    width: 100%;
+    
+    .form-item-animated {
+      opacity: 0;
+      animation: fadeInSlideUp 0.6s ease-out forwards;
+
+      &:nth-child(1) { animation-delay: 0.1s; }
+      &:nth-child(2) { animation-delay: 0.2s; }
+      &:nth-child(3) { animation-delay: 0.3s; }
+      &:nth-child(4) { animation-delay: 0.4s; }
+      &:nth-child(5) { animation-delay: 0.5s; }
+    }
+
+    .remember-forgot-row {
+      justify-content: space-between;
+      align-items: middle;
+      margin-bottom: 24px;
+
+      .forgot-password-link {
+        color: #1890ff;
+        text-decoration: none;
+        font-size: 14px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          color: #40a9ff;
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .login-button {
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .azure-button {
+      margin-top: 16px;
+      width: 100%;
+    }
+  }
+}
+
+// Success section for forgot password
+.success-section {
+  text-align: center;
+  opacity: 0;
+  animation: fadeInSlideUp 0.6s ease-out forwards;
+
+  .success-icon {
+    font-size: 48px;
+    color: #52c41a;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .success-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1890ff;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .success-description {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.65);
+    line-height: 1.6;
+    display: block;
+  }
+}
+
+// Dark theme support
+[data-theme='dark'] {
+  .login-form {
+    .gm-card {
+      background: rgba(31, 31, 31, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .animated-form {
+      .forgot-password-link {
+        color: #40a9ff;
+
+        &:hover {
+          color: #69c0ff;
+        }
+      }
+    }
+  }
+
+  .success-section {
+    .success-description {
+      color: rgba(255, 255, 255, 0.65);
+    }
+  }
+}
+
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

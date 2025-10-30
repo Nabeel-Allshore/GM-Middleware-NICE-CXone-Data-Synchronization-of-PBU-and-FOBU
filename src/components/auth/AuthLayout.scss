@@ -1,0 +1,29 @@
+// AuthLayout Component Styles
+.auth-layout {
+  min-height: 90vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+
+  .auth-layout-row {
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .auth-layout-col {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .auth-layout {
+    min-height: 100vh;
+    padding: 16px;
+  }
+}

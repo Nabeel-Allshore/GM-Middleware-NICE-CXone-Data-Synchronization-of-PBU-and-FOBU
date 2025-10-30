@@ -1,0 +1,868 @@
+// Variables
+$primary-color: #1890ff;
+$secondary-color: #52c41a;
+$error-color: #ff4d4f;
+$warning-color: #faad14;
+$text-color: #333;
+$bg-color: #f0f2f5;
+$white: #ffffff;
+$border-radius: 8px;
+$box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+// Component imports
+@use '../components/layout/Sidebar/Sidebar.scss';
+@use '../components/layout/TopBar/TopBar.scss';
+@use '../components/auth/AuthLayout.scss';
+@use '../components/auth/AuthCard.scss';
+@use '../components/auth/LogoSection.scss';
+@use '../components/auth/CopyrightSection.scss';
+@use '../feature/login/LoginForm.scss';
+@use '../feature/forgotPassword/ForgotPassword.scss';
+@use '../feature/dashboard/DashboardOverview.scss';
+@use '../router/Routes.scss';
+@use '../components/common/Common.scss';
+@use '../components/tracingLog/TracingLog.scss';
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin card-style {
+  background: $white;
+  border-radius: $border-radius;
+  box-shadow: $box-shadow;
+  padding: 24px;
+}
+
+// Global styles
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// html, body {
+//   width: 100%;
+//   height: 100%;
+// }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: $bg-color;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+// Layout styles
+.public-layout {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #00f2fe 0%, #2e8ceb 100%);
+}
+
+.private-layout {
+  width: 100%;
+  min-height: 100vh;
+}
+
+// Login page styles
+.login-container {
+  width: 100%;
+  min-height: 100vh;
+  @include flex-center;
+  background: linear-gradient(135deg, #00f2fe 0%, #2e8ceb 100%);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+
+  &.animated-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+    animation: shimmer 8s infinite;
+    z-index: 1;
+  }
+
+  .submit-btn {
+    &:hover {
+      background: linear-gradient(135deg, #1890ff 0%, #36cfc9 100%) !important;
+      // No background change on hover
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  .login-card {
+    @include card-style;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 2;
+    padding: 16px;
+    
+    &.animated-card {
+      animation: slideInUp 0.4s ease-out;
+      
+      .ant-form {
+        animation: fadeInUp 0.5s ease-out 0.15s both;
+      }
+      
+      .ant-typography {
+        animation: fadeInDown 0.5s ease-out 0.05s both;
+      }
+    }
+    
+    .logo-section {
+      margin-bottom: 16px;
+      
+      .gm-logo {
+        display: flex;
+        justify-content: center;
+        
+        img {
+          filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+          transition: transform 0.3s ease;
+          
+          &:hover {
+            transform: scale(1.05);
+          }
+        }
+      }
+      
+      .tagline {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: rgba(0, 0, 0, 0.65);
+        line-height: 1.4;
+      }
+    }
+    
+    .copyright-section {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+      
+      .nice-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 6px;
+        
+        img {
+          filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+          transition: opacity 0.3s ease;
+          
+          &:hover {
+            opacity: 0.8;
+          }
+        }
+      }
+      
+      .copyright-text {
+        font-size: 11px;
+        color: rgba(0, 0, 0, 0.5);
+        margin: 0;
+        
+        a {
+          color: #1890ff;
+          text-decoration: none;
+          
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+      
+      animation: slideInUp 0.4s ease-out 0.6s both;
+    }
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    }
+  }
+}
+
+// Form item styles for Formik integration
+.ant-form-item {
+  margin-bottom: 16px;
+  text-align: left;
+  
+  .ant-form-item-label {
+    text-align: left;
+    margin-bottom: 4px;
+    
+    label {
+      font-weight: 500;
+      color: #333;
+    }
+  }
+  
+  .ant-form-item-control {
+    .ant-form-item-control-input {
+      margin-bottom: 4px;
+    }
+    
+    .ant-form-item-explain {
+      text-align: left !important;
+      margin-top: 4px;
+      
+      &.ant-form-item-explain-error {
+        color: #ff4d4f;
+        font-size: 12px;
+        
+        div[role="alert"] {
+          text-align: left;
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .login-container {
+    padding: 12px;
+    
+    .login-card {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 8px;
+    
+    .login-card {
+      padding: 12px;
+    }
+  }
+}
+
+// Container styles
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.ant-layout {
+  width: 100% !important;
+}
+
+.ant-layout-content {
+  width: 100% !important;
+}
+
+// Ant Design overrides for width issues
+.ant-row {
+  // width: 100% !important;
+}
+
+.ant-col {
+  max-width: 100% !important;
+}
+
+// Utility classes
+.text-center {
+  text-align: center;
+}
+
+.mb-16 {
+  margin-bottom: 16px;
+}
+
+.mb-24 {
+  margin-bottom: 24px;
+}
+
+.full-width {
+  width: 100% !important;
+}
+
+.max-width-100 {
+  max-width: 100% !important;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.no-margin {
+  margin: 0 !important;
+}
+
+.no-padding {
+  padding: 0 !important;
+}
+
+// Keyframe Animations
+@keyframes slideInUp {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pageSlideIn {
+  from {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pageSlideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+}
+
+// Page transition animations
+.page-transition-enter {
+  animation: pageSlideIn 0.5s ease-out;
+}
+
+.page-transition-exit {
+  animation: pageSlideOut 0.3s ease-in;
+}
+
+// Button hover animations
+.ant-btn {
+  transition: all 0.3s ease !important;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  &.login-button {
+    background: linear-gradient(135deg, #1890ff 0%, #36cfc9 100%);
+    border: none;
+    height: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    
+    &:active {
+      transform: translateY(-1px);
+    }
+    
+    &.ant-btn-loading {
+      background: linear-gradient(135deg, #91d5ff 0%, #87e8de 100%);
+      animation: pulse 1.5s infinite;
+    }
+    
+    &.success {
+      background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+      animation: successPulse 0.6s ease-out;
+      
+      &:hover {
+        background: linear-gradient(135deg, #73d13d 0%, #95de64 100%);
+      }
+    }
+  }
+}
+
+// Azure login button styles
+.azure-login-button {
+  transition: all 0.3s ease !important;
+  border-radius: 8px !important;
+  
+  &:hover {
+    background-color: #f3f2f1 !important;
+    border-color: #106ebe !important;
+    color: #106ebe !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 120, 212, 0.15);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  &:focus {
+    border-color: #0078d4 !important;
+    box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
+  }
+}
+
+@keyframes successPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+// Form input animations
+.ant-input, .ant-input-password {
+  transition: all 0.3s ease !important;
+  
+  &:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+  }
+  
+  &.animated-input {
+    border-radius: 8px;
+    
+    &:hover {
+      border-color: #40a9ff;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+.form-item-animated {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+.animated-form {
+  .ant-form-item-label > label {
+    animation: fadeInDown 0.3s ease-out both;
+  }
+}
+
+// Card hover effects
+.ant-card {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Common Component Styles with Theme Support
+.gm-button {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  &.gm-button--primary {
+    // Inherits from login-button class for primary styling
+    font-weight: 600;
+  }
+  
+  &.gm-button--secondary {
+    &:hover {
+      border-color: var(--ant-color-primary-hover, #40a9ff);
+      color: var(--ant-color-primary-hover, #40a9ff);
+    }
+  }
+  
+  &.gm-button--danger {
+    &:hover {
+      background-color: var(--ant-color-error-hover, #ff7875);
+      border-color: var(--ant-color-error-hover, #ff7875);
+    }
+  }
+}
+
+.gm-input {
+  border-radius: 8px;
+  
+  &:hover {
+    border-color: var(--ant-color-primary-hover, #40a9ff);
+  }
+  
+  &:focus {
+    border-color: var(--ant-color-primary, #1890ff);
+    box-shadow: 0 0 0 2px var(--ant-color-primary-bg, rgba(24, 144, 255, 0.2));
+  }
+  
+  &.gm-input--error {
+    border-color: var(--ant-color-error, #ff4d4f);
+    
+    &:hover, &:focus {
+      border-color: var(--ant-color-error, #ff4d4f);
+    }
+  }
+}
+
+.gm-form-item {
+  margin-bottom: 16px;
+  
+  .gm-form-item-label {
+    text-align: left;
+    margin-bottom: 4px;
+    
+    label {
+      font-weight: 500;
+      color: var(--ant-color-text, #333);
+    }
+    
+    .ant-form-item-required {
+      color: var(--ant-color-error, #ff4d4f);
+      margin-right: 4px;
+    }
+  }
+  
+  .gm-form-item-error {
+    text-align: left;
+    color: var(--ant-color-error, #ff4d4f);
+    font-size: 12px;
+    margin-top: 4px;
+  }
+}
+
+.gm-card {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background-color: var(--ant-color-bg-container, #ffffff);
+  
+  &.animated-card {
+    // Animation styles defined elsewhere in the file
+    transition: all 0.3s ease;
+  }
+}
+
+.gm-title {
+  margin-bottom: 16px;
+  color: var(--ant-color-text, #333);
+  
+  &.gm-title--level-1 {
+    font-size: 32px;
+    font-weight: 700;
+  }
+  
+  &.gm-title--level-2 {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  
+  &.gm-title--level-3 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+.gm-text {
+  color: var(--ant-color-text, #333);
+  
+  &.gm-text--secondary {
+    color: var(--ant-color-text-secondary, rgba(0, 0, 0, 0.65));
+  }
+  
+  &.gm-text--success {
+    color: var(--ant-color-success, #52c41a);
+  }
+  
+  &.gm-text--warning {
+    color: var(--ant-color-warning, #faad14);
+  }
+  
+  &.gm-text--danger {
+    color: var(--ant-color-error, #ff4d4f);
+  }
+}
+
+.gm-link {
+  color: var(--ant-color-link, #1890ff);
+  text-decoration: none;
+  
+  &:hover {
+    color: var(--ant-color-link-hover, #40a9ff);
+    text-decoration: underline;
+  }
+}
+
+.gm-checkbox {
+  color: var(--ant-color-text, #333);
+  
+  .ant-checkbox {
+    border-radius: 4px;
+  }
+  
+  .ant-checkbox-checked .ant-checkbox-inner {
+    background-color: var(--ant-color-primary, #1890ff);
+    border-color: var(--ant-color-primary, #1890ff);
+  }
+}
+
+// Dark mode specific overrides
+[data-theme='dark'] {
+  .login-container {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    
+    .gm-card {
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+  }
+  
+  .gm-button {
+    &:hover {
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+    }
+  }
+}
+
+.gm-row {
+  width: 100%;
+}
+
+.gm-col {
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// Protected Layout Styles
+.sidebar-logo {
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 16px;
+  
+  img {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.ant-layout-sider {
+  &.ant-layout-sider-collapsed {
+    .sidebar-logo {
+      img {
+        margin: 16px auto !important;
+      }
+    }
+  }
+  
+  .ant-menu {
+    .ant-menu-item {
+      margin: 4px 8px;
+      border-radius: 6px;
+      
+      &:hover {
+        background-color: #f0f9ff;
+        color: #1890ff;
+      }
+      
+      &.ant-menu-item-selected {
+        background: linear-gradient(135deg, #1890ff 0%, #36cfc9 100%);
+        color: #fff;
+        
+        .ant-menu-item-icon {
+          color: #fff;
+        }
+      }
+    }
+    
+    .ant-menu-submenu {
+      margin: 4px 8px;
+      border-radius: 6px;
+      
+      .ant-menu-submenu-title {
+        border-radius: 6px;
+        
+        &:hover {
+          background-color: #f0f9ff;
+          color: #1890ff;
+        }
+      }
+      
+      .ant-menu-sub {
+        background: #fafafa;
+        
+        .ant-menu-item {
+          margin: 2px 4px;
+          
+          &:hover {
+            background-color: #e6f7ff;
+          }
+          
+          &.ant-menu-item-selected {
+            background: #1890ff;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+}
+
+.ant-layout-header {
+  .ant-btn {
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+      transform: none !important;
+    }
+  }
+}
+
+// Header user menu styles
+.ant-dropdown {
+  .ant-dropdown-menu {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    
+    .ant-dropdown-menu-item {
+      border-radius: 6px;
+      margin: 4px 8px;
+      
+      &:hover {
+        background-color: #f0f9ff;
+        color: #1890ff;
+      }
+    }
+  }
+}
+
+// Content area styles
+.ant-layout-content {
+  background: #f5f5f5;
+  
+  > div {
+    background: #fff;
+    border-radius: 8px;
+  }
+}
+
+// Responsive sidebar
+@media (max-width: 768px) {
+  .ant-layout {
+    .ant-layout-sider {
+      position: fixed !important;
+      height: 100vh !important;
+      z-index: 100 !important;
+      
+      &.ant-layout-sider-collapsed {
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: 0 !important;
+        overflow: hidden !important;
+      }
+    }
+    
+    .ant-layout-header {
+      left: 0 !important;
+      padding-left: 16px !important;
+    }
+    
+    .ant-layout-content {
+      margin-left: 0 !important;
+    }
+  }
+  
+  .ant-layout > .ant-layout {
+    margin-left: 0 !important;
+  }
+}
+
+
+/* 1. For Webkit browsers (Chrome, Safari) */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 2. For Firefox */
+.hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+}
+
+/* 3. For IE/Edge */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
